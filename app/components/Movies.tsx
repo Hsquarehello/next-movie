@@ -1,8 +1,8 @@
 import Link from "next/link";
-import type { Movie } from "../../lib/types";
+import type { MovieType } from "../../lib/types";
 
 interface MoviesProps {
-  movies: Movie[];
+  movies: MovieType[];
 }
 
 export default function Movies({ movies }: MoviesProps) {
@@ -13,7 +13,7 @@ export default function Movies({ movies }: MoviesProps) {
       <div className="flex flex-wrap flex-row gap-4">
         {movies.map((movie) => {
           return (
-            <div key={movie.id} className="w-[200px] text-center flex flex-col">
+            <div key={movie.id} className="w-50 text-center flex flex-col">
               {movie.poster_path ? (
                 <Link href={`/movie/${movie.id}`}>
                   <img
@@ -22,7 +22,7 @@ export default function Movies({ movies }: MoviesProps) {
                   />
                 </Link>
               ) : (
-                <div className="h-[300px]"></div>
+                <div className="h-75"></div>
               )}
               <div>
                 <h4 className="mt-2">{movie.title}</h4>

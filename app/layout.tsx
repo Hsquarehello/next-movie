@@ -19,7 +19,7 @@ export default function RootLayout({
       <body className={inter.className}>
         <div className="mx-4 m-auto">
           <Header />
-          <section className="flex gap-4 min-h-[500px]">
+          <section className="flex gap-4 min-h-125">
             <Sidebar />
             <main className="border-l border-slate-300 px-4">{children}</main>
           </section>

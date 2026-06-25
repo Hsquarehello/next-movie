@@ -3,10 +3,11 @@ export interface Genre {
   name: string;
 }
 
-export interface Movie {
+export interface MovieType {
   adult: boolean;
   backdrop_path: string | null;
   genre_ids: number[];
+  genres: Genre[];
   id: number;
   original_language: string;
   original_title: string;
@@ -21,9 +22,24 @@ export interface Movie {
   vote_count: number;
 }
 
+export interface CastType {
+  adult: boolean;
+  cast_id: number;
+  character: string;
+  credit_id: string;
+  gender: number;
+  id: number;
+  known_for_department: string;
+  name: string;
+  order: number;
+  original_name: string;
+  popularity: number;
+  profile_path: string | null;
+}
+
 export interface MovieResponse {
   page: number;
-  results: Movie[];
+  results: MovieType[];
   total_pages: number;
   total_results: number;
 }
