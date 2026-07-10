@@ -9,7 +9,6 @@ async function fetchCasts(id: number | string): Promise<CastType[]> {
     },
   });
   const data = await res.json();
-  console.log("Casts", data);
   return data.cast as CastType[];
 }
 

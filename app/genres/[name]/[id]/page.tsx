@@ -1,5 +1,5 @@
 import Movies from "../../../components/Movies";
-import type { MovieResponse} from "../../../../lib/types";
+import type { MovieResponse } from "../../../../lib/types";
 
 const token = process.env.TMDB_TOKEN;
 
@@ -8,7 +8,7 @@ type GenrePageParams = {
   id: string;
 };
 
-async function fetchMovies(id: number): Promise<MovieResponse> {
+async function fetchMovies(id: number | string): Promise<MovieResponse> {
   const res = await fetch(
     `https://api.themoviedb.org/3/discover/movie?with_genres=${id}`,
     {
@@ -20,10 +20,13 @@ async function fetchMovies(id: number): Promise<MovieResponse> {
   return await res.json();
 }
 
-export default async function Home({ params }: { params: Promise<GenrePageParams> }) {
+export default async function Home({
+  params,
+}: {
+  params: Promise<GenrePageParams>;
+}) {
   const { id, name } = await params;
-  const byGenres = await fetchMovies(parseInt(id, 10));
-  console.log({ id, name });
+  const byGenres = await fetchMovies(id);
 
   return (
     <>

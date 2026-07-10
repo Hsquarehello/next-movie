@@ -18,7 +18,7 @@ async function fetchSearch(query: string): Promise<MovieResponse> {
 export default async function Search({
   searchParams,
 }: {
-  searchParams: { q: string };
+  searchParams: Promise<{ q: string }>;
 }) {
   const {q} = await searchParams;
   const search = await fetchSearch(q);

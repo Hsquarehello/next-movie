@@ -17,7 +17,7 @@ export default async function Movie({
 }: {
   params: { id: number | string };
 }) {
-  const { id } = await params;
+  const { id } =  params;
   const movie = await fetchMovie(id);
   const cover = "http://image.tmdb.org/t/p/w1280";
   return (
